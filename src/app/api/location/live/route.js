@@ -1,27 +1,15 @@
 import { NextResponse } from "next/server";
-import { decrypt } from "@/utils/crypto";
 import axios from "axios";
 
 export async function GET(req) {
   try {
     const { searchParams } = new URL(req.url);
-    const token = searchParams.get("token");
+    const deviceId = searchParams.get("device_id");
 
-    if (!token) {
+    if (!deviceId) {
       return NextResponse.json(
-        { error: "Token missing" },
+        { error: "Device ID missing" },
         { status: 400 }
-      );
-    }
-
-    const decoded = decrypt(token);
-    const { deviceId, expiresAt } = decoded;
-
-    // expiry check
-    if (expiresAt < Date.now()) {
-      return NextResponse.json(
-        { error: "Link expired" },
-        { status: 410 }
       );
     }
 
@@ -42,13 +30,13 @@ export async function GET(req) {
     const lat = parseFloat(tb?.B_lat?.[0]?.value ?? "0");
     const lng = parseFloat(tb?.B_lon?.[0]?.value ?? "0");
 
-    return NextResponse.json({ deviceId, lat, lng, expiresAt }, {status: 200});
+    return NextResponse.json({ deviceId, lat, lng }, {status: 200});
 
   } catch (err) {
     console.error("Live location error:", err);
     return NextResponse.json(
-      { error: "Invalid token" },
-      { status: 400 }
+      { error: "Failed to fetch live location" },
+      { status: 500 }
     );
   }
 }

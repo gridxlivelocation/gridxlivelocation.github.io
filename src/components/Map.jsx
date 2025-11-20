@@ -19,7 +19,13 @@ export default function Map({ lat, lng }) {
 
   return (
     <GoogleMap mapContainerStyle={containerStyle} center={center} zoom={15}>
-      <Marker position={center} />
+      <Marker
+        position={center}
+        icon={{
+          url: "/scooter2.png", // path to your image inside /public
+          scaledSize: new window.google.maps.Size(30, 50), // resize image
+        }}
+      />
     </GoogleMap>
   );
 }
