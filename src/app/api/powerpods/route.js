@@ -14,7 +14,7 @@ export async function GET(req) {
     const decoded = verifyToken(id);
 
     if (!decoded) {
-      return new Response(JSON.stringify({ message: 'Invalid or expired short token' }), { status: 401, headers: { 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ message: 'Invalid or expired Link' }), { status: 401, headers: { 'Content-Type': 'application/json' } });
     }
 
     powerpodId = decoded.powerpod_id;
@@ -22,7 +22,7 @@ export async function GET(req) {
 
   } catch (error) {
     console.error('Short token verification error:', error);
-    return new Response(JSON.stringify({ message: 'Invalid short token' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+    return new Response(JSON.stringify({ message: 'Invalid Link' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
   }
 
   try {
