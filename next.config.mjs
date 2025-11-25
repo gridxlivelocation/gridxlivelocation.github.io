@@ -2,8 +2,8 @@
 const nextConfig = {
   /* config options here */
   reactStrictMode: true,
-  basePath: '/live',
-  assetPrefix: '/live',
+  basePath: '/live/',
+  assetPrefix: '/live/',
 };
 
 export default nextConfig;
