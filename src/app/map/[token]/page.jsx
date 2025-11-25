@@ -35,7 +35,7 @@ export default function LiveLocation() {
   const fetchLocation = async () => {
     try {
       const device_id = powerpod.device_id;
-      const res = await axios.get("/api/location/live", {
+      const res = await axios.get("https://paddockgridx.app/live/api/location/live", {
         params: { device_id },
       });
 

@@ -63,18 +63,21 @@ export function verifyToken(token) {
     const buffer = fromBase62(token);
     console.log("Verify Token - Decoded buffer raw:", buffer);
     const decoded = buffer.toString("utf8");
+    console.log("Verify Token - Decoded string:", decoded); // Added log
 
     const parts = decoded.split("|");
     console.log("Verify Token - Decoded parts:", parts);
     if (parts.length !== 3) {
-      console.log("Verify Token - Incorrect number of parts");
+      console.log("Verify Token - Incorrect number of parts. Expected 3, got:", parts.length); // Modified log
       return null;
     }
 
     const [powerpod_id, expiry, sig] = parts;
     console.log("Verify Token - powerpod_id:", powerpod_id, "expiry:", expiry, "sig:", sig);
 
-    if (Date.now() / 1000 > Number(expiry)) {
+    const currentTime = Date.now() / 1000; // Added variable for clarity
+    console.log("Verify Token - Current time:", currentTime, "Expiry time:", Number(expiry)); // Added log
+    if (currentTime > Number(expiry)) {
       console.log("Verify Token - Token expired");
       return null;
     }
@@ -84,6 +87,7 @@ export function verifyToken(token) {
       crypto.createHmac("sha256", SECRET).update(payload).digest()
     ).slice(0, 6);
     console.log("Verify Token - Expected signature:", expectedSig);
+    console.log("Verify Token - Actual signature from token:", sig); // Added log
 
     if (sig !== expectedSig) {
       console.log("Verify Token - Signature mismatch");

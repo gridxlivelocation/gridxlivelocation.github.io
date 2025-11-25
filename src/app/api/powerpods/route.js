@@ -10,11 +10,15 @@ export async function GET(req) {
   const { searchParams } = new URL(req.url);
   const id = searchParams.get('id');
   let powerpodId;
+
   try {
     const decoded = verifyToken(id);
 
     if (!decoded) {
-      return new Response(JSON.stringify({ message: 'Invalid or expired Link' }), { status: 401, headers: { 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ message: 'Invalid or expired Link' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' },
+      });
     }
 
     powerpodId = decoded.powerpod_id;
@@ -22,7 +26,10 @@ export async function GET(req) {
 
   } catch (error) {
     console.error('Short token verification error:', error);
-    return new Response(JSON.stringify({ message: 'Invalid Link' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+    return new Response(JSON.stringify({ message: 'Invalid Link' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
 
   try {
@@ -41,13 +48,22 @@ export async function GET(req) {
     const powerpod = await powerpods.findOne(query);
 
     if (powerpod) {
-      return new Response(JSON.stringify(powerpod), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify(powerpod), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
     } else {
-      return new Response(JSON.stringify({ message: 'Powerpod not found' }), { status: 404, headers: { 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ message: 'Powerpod not found' }), {
+        status: 404,
+        headers: { 'Content-Type': 'application/json' },
+      });
     }
   } catch (error) {
     console.error('Database error:', error);
-    return new Response(JSON.stringify({ message: 'Internal Server Error' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+    return new Response(JSON.stringify({ message: 'Internal Server Error' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
   } finally {
     await client.close();
   }
